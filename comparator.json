@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos174.erdos_174.variants.trapezoid"
+  ],
+  "enable_nanoda": false
+}

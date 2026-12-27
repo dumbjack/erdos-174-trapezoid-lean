@@ -1,0 +1,79 @@
+version: v0.4
+project:
+  name: Erdős Problem 174 — All Isosceles Trapezoids Are Ramsey
+  description: Lean 4 formalization by Gemini Neon of Erdos174.erdos_174.variants.trapezoid
+    from google-deepmind/formal-conjectures, proving Kříž's theorem [Kr92] that every
+    isosceles trapezoid {(±s, 0), (±t, h)} with h ≠ 0 is Euclidean Ramsey, via finite
+    hypergraph Ramsey, Kříž's E-Ramsey extension lemma [Kr91], dihedral orbits D_{2k},
+    and a 3D tilt embedding.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 05D10
+  - 52C10
+sources:
+- title: All trapezoids are Ramsey
+  authors:
+  - Igor Kříž
+  location: Discrete Math. 108 (1992), 59–62 ([Kr92])
+  type: paper
+  relationship: formalizes
+  note: Proves that every isosceles trapezoid in Euclidean space is Ramsey.
+- title: Permutation groups in Euclidean Ramsey theory
+  authors:
+  - Igor Kříž
+  location: Proc. Amer. Math. Soc. 112 (1991), 899–907 ([Kr91])
+  type: paper
+  relationship: formalizes
+  note: Establishes the E-Ramsey extension lemma for finite isometric group actions,
+    implying that dihedral orbits (regular polygons and reflected pairs) are Ramsey.
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/174.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/174.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement: Erdos174.erdos_174.variants.trapezoid.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/ErdosProblems/174.lean
+  relationship: adapts
+  note: Adapted Erdos174.IsRamsey and Erdos174.erdos_174.variants.trapezoid.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos174.erdos_174.variants.trapezoid
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: Erdos174
+  statements:
+  - name: erdos_174.variants.trapezoid
+    status: exact
+    note: Target declaration checked against FormalConjectures/ErdosProblems/174.lean.
